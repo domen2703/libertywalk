@@ -1,0 +1,516 @@
+/* =========================================================================
+   Hero — the reference layout, with the brand film underneath it.
+   ========================================================================= */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: max(100svh, 44rem);
+  display: flex;
+  flex-direction: column;
+  background: var(--black);
+  overflow: clip;
+}
+
+/* ---- Film layer --------------------------------------------------------- */
+
+.hero__gl {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--black);
+}
+
+.hero__gl canvas,
+.hero-gl__fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The texture source. Present in the document so playback is not suspended,
+   but never seen — `display: none` would suspend it too. */
+.hero-gl__source {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 2px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero-gl__fallback {
+  filter: grayscale(0.3) contrast(1.12) brightness(0.62) saturate(1.1);
+}
+
+.hero__gl.is-fallback::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 50% 30%, transparent 30%, rgb(0 0 0 / 0.72) 100%),
+    linear-gradient(to bottom, transparent 25%, rgb(0 0 0 / 0.55) 100%);
+  mix-blend-mode: multiply;
+}
+
+/* The footage swings from a near-black fade-in to a lit, pale car body. Copy
+   has to stay readable across all of it, so the plate under the type column
+   is sized to the column rather than dimming the whole frame. */
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  /* Narrow: the copy runs full-bleed over the footage, so the veil has to be
+     vertical and heavy, easing off only where the wordmark sits. */
+  background: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0.74) 0%,
+    rgb(0 0 0 / 0.44) 20%,
+    rgb(0 0 0 / 0.72) 40%,
+    rgb(0 0 0 / 0.84) 100%
+  );
+}
+
+@media (min-width: 62rem) {
+  .hero__scrim {
+    background:
+      linear-gradient(to bottom, rgb(0 0 0 / 0.62) 0%, transparent 16%),
+      linear-gradient(to top, rgb(0 0 0 / 0.5) 0%, transparent 18%),
+      /* Anchored to the 7/12 column start, with a long feather so the edge
+         never reads as a band. */
+      linear-gradient(
+        to left,
+        rgb(0 0 0 / 0.84) 0%,
+        rgb(0 0 0 / 0.82) 38%,
+        rgb(0 0 0 / 0.5) 52%,
+        transparent 72%
+      );
+  }
+}
+
+/* ---- Corner ticks ------------------------------------------------------- */
+
+.hero__tick {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--nav-h) + var(--sp-4));
+  width: 6px;
+  height: 6px;
+  background: var(--cream);
+}
+
+.hero__tick--a {
+  left: var(--gutter);
+}
+
+.hero__tick--b {
+  right: var(--gutter);
+}
+
+@media (min-width: 62rem) {
+  .hero__tick--a {
+    left: 50%;
+  }
+}
+
+/* ---- Left rail ---------------------------------------------------------- */
+
+.hero__rail {
+  left: calc(var(--gutter) * 0.6);
+  top: 38%;
+  z-index: 3;
+  color: color-mix(in oklab, var(--cream) 55%, transparent);
+  letter-spacing: 0.28em;
+}
+
+@media (max-width: 61.99rem) {
+  .hero__rail {
+    display: none;
+  }
+}
+
+/* ---- Grid --------------------------------------------------------------- */
+
+.hero__grid {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--col-gap);
+  align-content: center;
+  padding-block: calc(var(--nav-h) + var(--sp-6)) var(--sp-7);
+}
+
+.hero__body {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: clamp(1.25rem, 2.4vh, 2.25rem);
+  align-content: center;
+}
+
+.hero__aside {
+  display: none;
+}
+
+@media (min-width: 62rem) {
+  .hero__body {
+    grid-column: 7 / 12;
+  }
+
+  .hero__aside {
+    grid-column: 12 / -1;
+    display: grid;
+    align-content: end;
+    justify-items: end;
+    text-align: right;
+    gap: var(--sp-5);
+    padding-bottom: var(--sp-4);
+  }
+}
+
+/* ---- Title -------------------------------------------------------------- */
+
+.hero__title {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 1.6vw, 1.75rem);
+  margin: 0;
+}
+
+.hero__mark {
+  flex: 0 0 auto;
+  width: clamp(3.25rem, 6.4vw, 6.5rem);
+  color: var(--cream);
+}
+
+.hero__mark svg {
+  width: 100%;
+  height: auto;
+}
+
+.hero__words {
+  display: grid;
+  font-size: clamp(2.25rem, 5.1vw, 5.25rem);
+  line-height: 0.84;
+  color: var(--cream);
+}
+
+.hero__word {
+  display: block;
+}
+
+/* ---- Meta rule ---------------------------------------------------------- */
+
+.hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem var(--sp-4);
+  padding-block: 0.9rem;
+  border-top: var(--hair) solid var(--rule-strong);
+  border-bottom: var(--hair) solid var(--rule-strong);
+}
+
+.hero__tags {
+  display: flex;
+  align-items: center;
+  gap: 0.6ch;
+  color: var(--cream);
+  margin: 0;
+  font-size: var(--step--2);
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--cream);
+  transition: color var(--dur-hover) var(--ease-swift);
+}
+
+.hero__arrow {
+  width: 2rem;
+  height: 0.75rem;
+  overflow: visible;
+}
+
+.hero__arrow path {
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero__cta:hover {
+    color: var(--red);
+  }
+  .hero__cta:hover .hero__arrow path {
+    transform: translateX(6px);
+  }
+}
+
+.hero__cta:active {
+  transform: scale(0.98);
+}
+
+/* ---- Copy --------------------------------------------------------------- */
+
+.hero__copy {
+  max-width: 46ch;
+  font-size: var(--step-0);
+  line-height: 1.6;
+  color: color-mix(in oklab, var(--cream) 88%, var(--black));
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* Splitting into lines makes every line its own block, so each one becomes a
+   "last line" and stops justifying. Re-justify all but the true last. */
+.hero__copy .split-line {
+  text-align-last: justify;
+}
+
+.hero__copy .split-mask:last-of-type .split-line {
+  text-align-last: start;
+}
+
+/* ---- About block -------------------------------------------------------- */
+
+.hero__about {
+  display: grid;
+  justify-items: start;
+  gap: clamp(0.5rem, 1.6vh, 1.25rem);
+  margin-top: clamp(0.5rem, 2.4vh, 2rem);
+}
+
+.hero__about-link {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  color: var(--cream);
+  transition: color var(--dur-hover) var(--ease-swift);
+}
+
+.hero__about-title {
+  font-size: clamp(1.75rem, 3.4vw, 3.5rem);
+  line-height: 0.88;
+}
+
+.hero__squares {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3px;
+  margin-top: 0.35em;
+}
+
+.hero__squares i {
+  display: block;
+  width: 9px;
+  height: 9px;
+  background: currentColor;
+  transition: background-color var(--dur-hover) var(--ease-swift), transform var(--dur-hover) var(--ease-out);
+}
+
+.hero__squares i:first-child {
+  grid-column: 2;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero__about-link:hover {
+    color: var(--red);
+  }
+  .hero__about-link:hover .hero__squares i:first-child {
+    transform: translate(3px, -3px);
+  }
+  .hero__about-link:hover .hero__squares i:last-child {
+    transform: translate(-3px, 3px);
+  }
+}
+
+.hero__slashes {
+  font-size: clamp(1.75rem, 3.6vw, 3.5rem);
+  line-height: 0.7;
+  color: var(--red);
+}
+
+/* ---- Trending ----------------------------------------------------------- */
+
+.hero__trending {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+}
+
+@media (max-height: 50rem) and (min-width: 62rem) {
+  .hero__trending {
+    display: none;
+  }
+}
+
+/* ---- Aside -------------------------------------------------------------- */
+
+.hero__aside-block {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: end;
+  max-width: 12rem;
+}
+
+.hero__aside-list {
+  display: grid;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  color: var(--fg-mute);
+}
+
+.hero__aside-list a {
+  display: inline-block;
+  padding-block: 0.4rem;
+  transition: color var(--dur-hover) var(--ease-swift);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero__aside-list a:hover {
+    color: var(--red);
+  }
+}
+
+/* ---- Foot --------------------------------------------------------------- */
+
+.hero__foot {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding-bottom: var(--sp-5);
+}
+
+.hero__mark-small {
+  display: block;
+  width: 1.6rem;
+  color: color-mix(in oklab, var(--cream) 70%, transparent);
+}
+
+.hero__mark-small svg {
+  width: 100%;
+  height: auto;
+}
+
+.hero__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5);
+}
+
+.hero__pause {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: var(--hair) solid var(--rule-strong);
+  border-radius: 50%;
+  color: var(--cream);
+  transition:
+    border-color var(--dur-hover) var(--ease-swift),
+    background-color var(--dur-hover) var(--ease-swift),
+    transform var(--dur-press) var(--ease-out);
+}
+
+.hero__pause-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 10px;
+  height: 11px;
+}
+
+.hero__pause-icon i {
+  display: block;
+  width: 3px;
+  height: 100%;
+  background: currentColor;
+  transition: clip-path var(--dur-menu) var(--ease-out), width var(--dur-menu) var(--ease-out);
+}
+
+/* Paused: the two bars collapse into a single play triangle, nudged right so
+   it reads optically centred inside the circle. */
+.hero__pause[data-state='paused'] .hero__pause-icon {
+  gap: 0;
+  transform: translateX(1px);
+}
+
+.hero__pause[data-state='paused'] .hero__pause-icon i:first-child {
+  width: 5px;
+  clip-path: polygon(0 0, 100% 25%, 100% 75%, 0 100%);
+}
+
+.hero__pause[data-state='paused'] .hero__pause-icon i:last-child {
+  width: 5px;
+  clip-path: polygon(0 25%, 100% 50%, 100% 50%, 0 75%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero__pause:hover {
+    border-color: var(--red);
+    background: color-mix(in oklab, var(--red) 18%, transparent);
+  }
+}
+
+.hero__pause:active {
+  transform: scale(0.96);
+}
+
+.hero__scroll {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--fg-faint);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.hero__scroll-line {
+  display: block;
+  width: 3rem;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left;
+  animation: scroll-hint 2.6s var(--ease-in-out) infinite;
+}
+
+@keyframes scroll-hint {
+  0%,
+  100% {
+    transform: scaleX(0.25);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__scroll-line {
+    animation: none;
+    transform: scaleX(1);
+  }
+}

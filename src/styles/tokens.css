@@ -1,0 +1,132 @@
+/* =========================================================================
+   LIBERTY WALK — design tokens
+   Brand triad: #F20505 (accent) / #000000 (ground) / #FFE8D4 (paper)
+   ========================================================================= */
+
+:root {
+  /* ---- Brand ---------------------------------------------------------- */
+  --red: #f20505;
+  --black: #000000;
+  --cream: #ffe8d4;
+
+  /* Perceptual variants, mixed in oklab so tints stay on-hue */
+  --red-hot: color-mix(in oklab, var(--red) 82%, #ffffff);
+  --red-deep: color-mix(in oklab, var(--red) 74%, var(--black));
+  --red-ghost: color-mix(in oklab, var(--red) 14%, transparent);
+
+  /* ---- Surfaces ------------------------------------------------------- */
+  --ink: var(--black);
+  --ink-raised: #070707;
+  --ink-sunken: #030303;
+  --paper: var(--cream);
+  --paper-shade: color-mix(in oklab, var(--cream) 92%, var(--black));
+
+  /* ---- Foreground on dark ---------------------------------------------
+     Three text tiers, all of which carry real content, so all three clear
+     4.5:1 on --ink and on --ink-raised. --fg-ghost is for non-text only
+     (placeholders, hairlines); never set body copy in it. */
+  --fg: var(--cream);
+  --fg-mute: color-mix(in oklab, var(--cream) 78%, var(--black));
+  --fg-faint: color-mix(in oklab, var(--cream) 62%, var(--black));
+  --fg-ghost: color-mix(in oklab, var(--cream) 34%, var(--black));
+
+  /* ---- Rules / hairlines ---------------------------------------------- */
+  --rule: color-mix(in oklab, var(--cream) 16%, transparent);
+  --rule-strong: color-mix(in oklab, var(--cream) 34%, transparent);
+  --rule-ink: color-mix(in oklab, var(--black) 16%, transparent);
+  --rule-ink-strong: color-mix(in oklab, var(--black) 40%, transparent);
+  --hair: 1px;
+
+  /* ---- Typography ------------------------------------------------------ */
+  --font-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Zen Kaku Gothic New', 'Archivo', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Fluid scale — 390px → 1728px viewport */
+  --step--2: clamp(0.625rem, 0.605rem + 0.09vw, 0.688rem);
+  --step--1: clamp(0.75rem, 0.72rem + 0.13vw, 0.844rem);
+  --step-0: clamp(0.875rem, 0.83rem + 0.19vw, 1rem);
+  --step-1: clamp(1rem, 0.92rem + 0.34vw, 1.25rem);
+  --step-2: clamp(1.25rem, 1.1rem + 0.6vw, 1.688rem);
+  --step-3: clamp(1.625rem, 1.36rem + 1.09vw, 2.375rem);
+  --step-4: clamp(2rem, 1.53rem + 1.94vw, 3.375rem);
+  /* The display steps bottom out low enough that a single long word
+     ("everywhere", "chassis") still fits inside a 320px viewport. */
+  --step-5: clamp(2.125rem, 1.19rem + 3.83vw, 5rem);
+  --step-6: clamp(2.5rem, 0.99rem + 6.19vw, 7.5rem);
+  --step-7: clamp(3rem, 0.32rem + 11vw, 11.5rem);
+
+  /* ---- Space ----------------------------------------------------------- */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+  --sp-9: 6rem;
+  --sp-10: 8rem;
+  --sp-11: 12rem;
+
+  /* Layout margins scale with the viewport but never collapse */
+  --gutter: clamp(1.25rem, 0.7rem + 2.3vw, 3.5rem);
+  --section-y: clamp(5rem, 3rem + 8vw, 11rem);
+  --col-gap: clamp(0.75rem, 0.4rem + 1.5vw, 1.75rem);
+  --measure: 62ch;
+
+  /* ---- Motion ---------------------------------------------------------- */
+  /* Built-in CSS easings are too weak — these carry intent. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-swift: cubic-bezier(0.2, 0, 0, 1);
+
+  --dur-press: 140ms;
+  --dur-hover: 200ms;
+  --dur-menu: 240ms;
+  --dur-panel: 480ms;
+  --dur-curtain: 900ms;
+
+  /* ---- Depth ----------------------------------------------------------- */
+  --lift-1: 0 1px 2px -1px rgb(0 0 0 / 0.5), 0 2px 6px -2px rgb(0 0 0 / 0.4);
+  --lift-2: 0 2px 4px -2px rgb(0 0 0 / 0.55), 0 12px 28px -8px rgb(0 0 0 / 0.55);
+  --lift-red: 0 0 0 1px color-mix(in oklab, var(--red) 40%, transparent),
+    0 8px 40px -12px color-mix(in oklab, var(--red) 70%, transparent);
+
+  /* ---- Chrome ---------------------------------------------------------- */
+  --nav-h: clamp(3.5rem, 3rem + 1.6vw, 4.75rem);
+  --z-canvas: 0;
+  --z-content: 10;
+  --z-nav: 60;
+  --z-menu: 70;
+  --z-cursor: 90;
+  --z-curtain: 100;
+}
+
+/* Light ("paper") sections invert the foreground ramp so components that
+   read --fg / --rule keep working without variant classes. */
+.on-paper {
+  --fg: var(--black);
+  --fg-mute: color-mix(in oklab, var(--black) 78%, var(--cream));
+  --fg-faint: color-mix(in oklab, var(--black) 62%, var(--cream));
+  --fg-ghost: color-mix(in oklab, var(--black) 30%, var(--cream));
+  --rule: var(--rule-ink);
+  --rule-strong: var(--rule-ink-strong);
+  color: var(--fg);
+  background: var(--paper);
+}
+
+/* Cream on brand red is 3.7:1 — enough for display type, where the 3:1
+   large-text threshold applies, and short of AA for anything set at reading
+   size. So headings stay cream and body copy goes to ink (4.8:1). */
+.on-red {
+  --fg: var(--cream);
+  --fg-mute: var(--black);
+  --fg-faint: color-mix(in oklab, var(--black) 88%, var(--red));
+  --fg-ghost: color-mix(in oklab, var(--black) 40%, var(--red));
+  --rule: color-mix(in oklab, var(--black) 34%, transparent);
+  --rule-strong: color-mix(in oklab, var(--black) 60%, transparent);
+  color: var(--fg);
+  background: var(--red);
+}

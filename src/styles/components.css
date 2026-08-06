@@ -1,0 +1,400 @@
+/* =========================================================================
+   Components
+   ========================================================================= */
+
+/* ---- Split text masks --------------------------------------------------- */
+
+.split-mask {
+  display: block;
+  overflow: hidden;
+  /* Descenders sit below the baseline; without slack they get sheared. */
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.split-line {
+  display: block;
+  will-change: transform;
+}
+
+.split-word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+[data-reveal='lines'],
+[data-reveal='words'] {
+  visibility: visible;
+}
+
+/* ---- Buttons ------------------------------------------------------------ */
+
+.btn {
+  --btn-pad-x: 1.75rem;
+  --btn-pad-y: 1rem;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: var(--btn-pad-y) var(--btn-pad-x);
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--red);
+  /* Cream on brand red is 3.7:1 — fine for the display-sized headlines, short
+     of AA for a 13px control label. Ink on red is 4.8:1. */
+  color: var(--black);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: transform var(--dur-press) var(--ease-out), color var(--dur-hover) var(--ease-swift);
+}
+
+/* The fill wipes up from the bottom edge — the same direction the curtains
+   and the hero shutter move. */
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--black);
+  transform: translateY(101%);
+  transition: transform var(--dur-menu) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    color: var(--cream);
+  }
+  .btn:hover::before {
+    transform: translateY(0);
+  }
+}
+
+.btn:focus-visible {
+  color: var(--cream);
+}
+
+.btn:focus-visible::before {
+  transform: translateY(0);
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn--invert {
+  background: var(--cream);
+  color: var(--black);
+}
+
+.btn--invert::before {
+  background: var(--black);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn--invert:hover {
+    color: var(--cream);
+  }
+}
+
+.btn--invert:focus-visible {
+  color: var(--cream);
+  outline-color: var(--black);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--fg);
+  box-shadow: inset 0 0 0 1px var(--rule-strong);
+}
+
+.btn--ghost::before {
+  background: var(--red);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn--ghost:hover {
+    color: var(--cream);
+  }
+}
+
+/* ---- Arrow link --------------------------------------------------------- */
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding-block: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg);
+  transition: color var(--dur-hover) var(--ease-swift);
+}
+
+.link-arrow svg {
+  width: 2.5rem;
+  height: 0.75rem;
+  overflow: visible;
+}
+
+.link-arrow svg path {
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+
+.link-arrow span {
+  position: relative;
+}
+
+.link-arrow span::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -0.25em;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link-arrow:hover {
+    color: var(--red);
+  }
+  .link-arrow:hover svg path {
+    transform: translateX(6px);
+  }
+  .link-arrow:hover span::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+.link-arrow:active {
+  transform: scale(0.98);
+}
+
+/* ---- Machine-readable marks --------------------------------------------- */
+
+.barcode {
+  width: clamp(4.5rem, 8vw, 7rem);
+  height: 2.25rem;
+  background-color: currentColor;
+  -webkit-mask: url('/media/barcode.svg') no-repeat center / 100% 100%;
+  mask: url('/media/barcode.svg') no-repeat center / 100% 100%;
+  color: var(--fg-faint);
+}
+
+.datamatrix {
+  width: clamp(3rem, 5vw, 4.25rem);
+  aspect-ratio: 1;
+  background-color: currentColor;
+  -webkit-mask: url('/media/datamatrix.svg') no-repeat center / contain;
+  mask: url('/media/datamatrix.svg') no-repeat center / contain;
+  color: var(--cream);
+}
+
+/* ---- WebGL media surface ------------------------------------------------ */
+
+.media-gl__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+[data-gl-media] {
+  position: relative;
+  overflow: hidden;
+  background: var(--ink-raised);
+  /* Consistent depth on every framed surface, pure white at low alpha so it
+     never picks up a tint from what is behind it. */
+  outline: 1px solid oklch(1 0 0 / 0.1);
+  outline-offset: -1px;
+}
+
+/* The shared canvas sits *below* the cards, so a tile that WebGL is painting
+   has to become a transparent window for it to show through. Until then (and
+   forever, if WebGL is unavailable) the CSS stand-in fills the slot. */
+[data-gl-media]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      104deg,
+      transparent 0 6px,
+      color-mix(in oklab, var(--cream) 4%, transparent) 6px 7px
+    ),
+    radial-gradient(120% 100% at 30% 0%, color-mix(in oklab, var(--red) 40%, transparent), transparent 62%),
+    linear-gradient(160deg, #131313, #000);
+  transition: opacity var(--dur-panel) var(--ease-out);
+}
+
+[data-gl-media].is-gl {
+  background: transparent;
+}
+
+[data-gl-media].is-gl::before {
+  opacity: 0;
+}
+
+/* ---- Cards -------------------------------------------------------------- */
+
+.card {
+  flex: 0 0 auto;
+  width: min(78vw, 25rem);
+}
+
+.card--tall {
+  width: min(84vw, 30rem);
+}
+
+.card__link {
+  display: grid;
+  gap: var(--sp-4);
+  height: 100%;
+}
+
+.card__media {
+  aspect-ratio: 4 / 5;
+  margin: 0;
+}
+
+.card--tall .card__media {
+  aspect-ratio: 16 / 11;
+}
+
+.card__body {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+}
+
+.card__index {
+  color: var(--red);
+}
+
+.card__title {
+  font-size: var(--step-3);
+  transition: color var(--dur-hover) var(--ease-swift);
+}
+
+.card__copy {
+  max-width: 34ch;
+  color: var(--fg-mute);
+  font-size: var(--step--1);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.card__count {
+  color: var(--fg-faint);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card__link:hover .card__title {
+    color: var(--red);
+  }
+}
+
+.card__link:focus-visible {
+  outline-offset: 6px;
+}
+
+/* ---- Ticker ------------------------------------------------------------- */
+
+.ticker {
+  position: relative;
+  overflow: hidden;
+  padding-block: 0.85rem;
+  border-block: var(--hair) solid color-mix(in oklab, var(--black) 30%, transparent);
+  user-select: none;
+}
+
+.ticker__track {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  width: max-content;
+  will-change: transform;
+}
+
+.ticker__track span {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 112;
+  font-size: var(--step-1);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ticker__track em {
+  font-style: normal;
+  color: color-mix(in oklab, var(--black) 55%, transparent);
+}
+
+.ticker.is-static .ticker__track {
+  transform: none !important;
+}
+
+/* ---- Section headings --------------------------------------------------- */
+
+.section-head {
+  display: grid;
+  gap: var(--sp-4);
+  grid-column: 1 / -1;
+  margin-bottom: var(--sp-7);
+}
+
+@media (min-width: 62rem) {
+  .section-head {
+    grid-column: 1 / 9;
+  }
+}
+
+/* ---- Tag / pill --------------------------------------------------------- */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.5rem 1rem;
+  border: var(--hair) solid var(--rule-strong);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-mute);
+  transition:
+    color var(--dur-hover) var(--ease-swift),
+    border-color var(--dur-hover) var(--ease-swift),
+    background-color var(--dur-hover) var(--ease-swift),
+    transform var(--dur-press) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tag:hover {
+    color: var(--fg);
+    border-color: var(--fg);
+  }
+}
+
+.tag:active {
+  transform: scale(0.96);
+}
+
+.tag.is-active {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--black);
+  font-weight: 500;
+}

@@ -1,0 +1,355 @@
+/* =========================================================================
+   Reset + primitives
+   ========================================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: auto; /* Lenis owns scrolling */
+}
+
+body {
+  min-height: 100svh;
+  background: var(--ink);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-synthesis-weight: none;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+li,
+figcaption {
+  overflow-wrap: break-word;
+}
+
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---- Focus ------------------------------------------------------------- */
+:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.on-red :focus-visible {
+  outline-color: var(--cream);
+}
+
+::selection {
+  background: var(--red);
+  color: var(--cream);
+  text-shadow: none;
+}
+
+/* ---- Skip link --------------------------------------------------------- */
+.skip-link {
+  position: fixed;
+  top: var(--sp-3);
+  left: var(--sp-3);
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  background: var(--red);
+  color: var(--cream);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: translateY(-200%);
+  transition: transform var(--dur-menu) var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline-color: var(--cream);
+}
+
+/* =========================================================================
+   Type primitives
+   ========================================================================= */
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 112;
+  line-height: 0.86;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.display--tight {
+  letter-spacing: -0.05em;
+}
+
+.display--wide {
+  font-variation-settings: 'wdth' 125;
+}
+
+.display--light {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: var(--fg-mute);
+}
+
+.eyebrow--red {
+  color: var(--red);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.lede {
+  font-size: var(--step-1);
+  line-height: 1.55;
+  color: var(--fg-mute);
+  text-wrap: pretty;
+  max-width: 46ch;
+}
+
+.body-copy {
+  color: var(--fg-mute);
+  text-wrap: pretty;
+  max-width: var(--measure);
+}
+
+.body-copy + .body-copy {
+  margin-top: 1em;
+}
+
+/* The slashes that punctuate every LB label. The negative tracking that keeps
+   them tight also eats the space after the last stroke, so it is paid back
+   with padding. */
+.slashes {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.06em;
+  padding-inline-end: 0.3em;
+  color: var(--red);
+}
+
+/* Vertical rotated label — a staple of the Japanese editorial grid */
+.rail-label {
+  position: absolute;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* =========================================================================
+   Layout primitives
+   ========================================================================= */
+
+.shell {
+  width: 100%;
+  padding-inline: var(--gutter);
+  margin-inline: auto;
+  max-width: 120rem;
+}
+
+.shell--flush {
+  padding-inline: 0;
+}
+
+.grid12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--col-gap);
+}
+
+/* Grid and flex children default to min-width: auto, which lets a long
+   unbreakable word push a track wider than its share and blow out the page. */
+.grid12 > *,
+.shell > * {
+  min-width: 0;
+}
+
+.section {
+  position: relative;
+  padding-block: var(--section-y);
+}
+
+.rule-t {
+  border-top: var(--hair) solid var(--rule);
+}
+
+.rule-b {
+  border-bottom: var(--hair) solid var(--rule);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =========================================================================
+   Film grain — one rasterized tile, composited on the GPU
+   ========================================================================= */
+
+.grain {
+  position: fixed;
+  inset: -100%;
+  z-index: 55;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  will-change: transform;
+  animation: grain-shift 700ms steps(1) infinite;
+}
+
+@keyframes grain-shift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    transform: translate3d(-3%, 2%, 0);
+  }
+  40% {
+    transform: translate3d(2%, -3%, 0);
+  }
+  60% {
+    transform: translate3d(-2%, -2%, 0);
+  }
+  80% {
+    transform: translate3d(3%, 1%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* =========================================================================
+   Scrollbar
+   ========================================================================= */
+
+@supports selector(::-webkit-scrollbar) {
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--black);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--cream) 22%, var(--black));
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--red);
+  }
+}
+
+html {
+  scrollbar-color: color-mix(in oklab, var(--cream) 22%, var(--black)) var(--black);
+  scrollbar-width: thin;
+}
+
+/* =========================================================================
+   Reduced motion — fewer and gentler, not zero.
+   Opacity/colour cues that aid comprehension survive; travel does not.
+   ========================================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .grain {
+    animation: none;
+  }
+
+  /* Keep the reveal system readable when its JS motion is disabled */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}

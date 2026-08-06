@@ -1,0 +1,858 @@
+/* =========================================================================
+   Inner pages
+   ========================================================================= */
+
+/* =========================================================================
+   Page header — shared masthead for every inner page
+   ========================================================================= */
+
+.masthead {
+  position: relative;
+  padding-top: calc(var(--nav-h) + clamp(4rem, 12vh, 9rem));
+  padding-bottom: clamp(3rem, 8vh, 6rem);
+  overflow: clip;
+  border-bottom: var(--hair) solid var(--rule);
+}
+
+.masthead__grid {
+  row-gap: var(--sp-5);
+  align-items: end;
+}
+
+.masthead__crumbs {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 0.75ch;
+  margin: 0;
+}
+
+.masthead__crumbs a {
+  /* Padding, not size — the link stays visually small while its target
+     clears the 24px minimum. */
+  padding-block: 0.35rem;
+  color: var(--fg-faint);
+  transition: color var(--dur-hover) var(--ease-swift);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .masthead__crumbs a:hover {
+    color: var(--red);
+  }
+}
+
+.masthead__crumbs [aria-current] {
+  color: var(--fg);
+}
+
+.masthead__title {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: var(--step-6);
+}
+
+.masthead__lede {
+  grid-column: 1 / -1;
+}
+
+.masthead__index {
+  position: absolute;
+  right: var(--gutter);
+  bottom: clamp(-0.5rem, -1vh, 0rem);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 125;
+  font-size: clamp(5rem, 16vw, 14rem);
+  line-height: 0.7;
+  letter-spacing: -0.06em;
+  /* Decorative watermark — WCAG 1.4.3 exempts text that is pure decoration,
+     and it is aria-hidden. Sized for texture, not for reading. */
+  color: color-mix(in oklab, var(--cream) 24%, var(--black));
+  pointer-events: none;
+  user-select: none;
+}
+
+.on-paper .masthead__index {
+  color: color-mix(in oklab, var(--black) 20%, var(--cream));
+}
+
+@media (min-width: 62rem) {
+  .masthead__title {
+    grid-column: 1 / 9;
+  }
+
+  .masthead__lede {
+    grid-column: 9 / 13;
+    padding-bottom: 0.6rem;
+  }
+}
+
+/* =========================================================================
+   Filter bar
+   ========================================================================= */
+
+.filters {
+  position: sticky;
+  top: var(--nav-h);
+  z-index: 20;
+  padding-block: var(--sp-4);
+  background: color-mix(in oklab, var(--black) 82%, transparent);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border-bottom: var(--hair) solid var(--rule);
+}
+
+.filters__inner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.filters__inner::-webkit-scrollbar {
+  display: none;
+}
+
+.filters__label {
+  flex: 0 0 auto;
+  margin: 0 0.75rem 0 0;
+  color: var(--fg-faint);
+}
+
+.filters .tag {
+  flex: 0 0 auto;
+}
+
+.filters__status {
+  padding-block: 0.5rem 0;
+}
+
+/* =========================================================================
+   Catalogue
+   ========================================================================= */
+
+/* The masthead already supplies the breathing room above; a full section
+   rhythm on top of it reads as a gap rather than as space. */
+.catalogue {
+  padding-block: clamp(2.5rem, 1.5rem + 4vw, 5.5rem) var(--section-y);
+}
+
+.catalogue__grid {
+  display: grid;
+  gap: var(--sp-6) var(--col-gap);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 48rem) {
+  .catalogue__grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 75rem) {
+  .catalogue__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+.model {
+  grid-column: span 2;
+  display: grid;
+  align-content: start;
+}
+
+@media (min-width: 48rem) {
+  .model {
+    grid-column: span 3;
+  }
+  /* Break the rhythm every fifth item so the grid never reads as a spreadsheet. */
+  .model--wide {
+    grid-column: span 6;
+  }
+}
+
+@media (min-width: 75rem) {
+  .model {
+    grid-column: span 4;
+  }
+  .model--wide {
+    grid-column: span 8;
+  }
+  .model--offset {
+    margin-top: var(--sp-8);
+  }
+}
+
+.model__link {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.model__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  margin: 0;
+  overflow: hidden;
+  background: var(--ink-raised);
+  outline: 1px solid oklch(1 0 0 / 0.1);
+  outline-offset: -1px;
+}
+
+.model--wide .model__media {
+  aspect-ratio: 16 / 9;
+}
+
+.model__plate {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    repeating-linear-gradient(
+      104deg,
+      transparent 0 8px,
+      color-mix(in oklab, var(--cream) 3.5%, transparent) 8px 9px
+    ),
+    linear-gradient(158deg, #141414, #050505 62%);
+  transition: transform var(--dur-panel) var(--ease-out);
+}
+
+.model__plate span {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 125;
+  font-size: var(--step-4);
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  text-align: center;
+  padding-inline: 0.5em;
+  color: color-mix(in oklab, var(--cream) 22%, transparent);
+  transition: color var(--dur-panel) var(--ease-out);
+}
+
+.model__sweep {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    130deg,
+    transparent 38%,
+    color-mix(in oklab, var(--red) 60%, transparent) 50%,
+    transparent 62%
+  );
+  opacity: 0;
+  transform: translateX(-30%);
+  transition: opacity var(--dur-panel) var(--ease-out), transform var(--dur-panel) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .model__link:hover .model__plate {
+    transform: scale(1.04);
+  }
+  .model__link:hover .model__plate span {
+    color: color-mix(in oklab, var(--cream) 34%, transparent);
+  }
+  .model__link:hover .model__sweep {
+    opacity: 1;
+    transform: translateX(30%);
+  }
+}
+
+.model__link:focus-visible {
+  outline-offset: 6px;
+}
+
+.model__body {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.model__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.model__line {
+  color: var(--red);
+}
+
+.model__year {
+  color: var(--fg-faint);
+}
+
+.model__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--step-2);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  transition: color var(--dur-hover) var(--ease-swift);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .model__link:hover .model__name {
+    color: var(--red);
+  }
+}
+
+.model__spec {
+  color: var(--fg-mute);
+  font-size: var(--step--1);
+}
+
+/* =========================================================================
+   Spec table
+   ========================================================================= */
+
+.spec {
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+
+.spec > div {
+  display: grid;
+  grid-template-columns: minmax(8rem, 12rem) 1fr;
+  gap: var(--sp-4);
+  padding-block: 0.9rem;
+  border-bottom: var(--hair) solid var(--rule);
+}
+
+.spec dt {
+  color: var(--fg-faint);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.spec dd {
+  margin: 0;
+  color: var(--fg);
+}
+
+/* =========================================================================
+   Accordion
+   ========================================================================= */
+
+.acc {
+  display: grid;
+}
+
+.acc__row {
+  border-bottom: var(--hair) solid var(--rule);
+}
+
+.acc__row:first-child {
+  border-top: var(--hair) solid var(--rule);
+}
+
+.acc__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  width: 100%;
+  padding-block: clamp(1rem, 2.2vw, 1.75rem);
+  text-align: left;
+  color: var(--fg);
+  transition: color var(--dur-hover) var(--ease-swift);
+}
+
+.acc__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--step-2);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.acc__icon {
+  position: relative;
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+}
+
+.acc__icon i {
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform var(--dur-menu) var(--ease-out);
+}
+
+.acc__icon i:last-child {
+  transform: rotate(90deg);
+}
+
+.acc__row.is-open .acc__icon i:last-child {
+  transform: rotate(0deg);
+}
+
+.acc__row.is-open .acc__trigger {
+  color: var(--red);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .acc__trigger:hover {
+    color: var(--red);
+  }
+}
+
+.acc__panel {
+  overflow: hidden;
+}
+
+.acc__panel-inner {
+  padding-bottom: var(--sp-5);
+  max-width: var(--measure);
+}
+
+/* =========================================================================
+   Form
+   ========================================================================= */
+
+.form {
+  display: grid;
+  gap: var(--sp-5);
+}
+
+.form__row {
+  display: grid;
+  gap: var(--sp-5);
+}
+
+@media (min-width: 40rem) {
+  .form__row--two {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.field label {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-mute);
+}
+
+.field .req {
+  color: var(--red);
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.85rem 1rem;
+  background: color-mix(in oklab, var(--cream) 4%, transparent);
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--rule-strong);
+  color: var(--fg);
+  /* 16px minimum stops iOS Safari zooming the viewport on focus. */
+  font-size: max(1rem, var(--step-0));
+  transition: box-shadow var(--dur-hover) var(--ease-swift), background-color var(--dur-hover) var(--ease-swift);
+}
+
+.field textarea {
+  min-height: 9rem;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--fg-ghost);
+}
+
+.field input:hover,
+.field textarea:hover,
+.field select:hover {
+  box-shadow: inset 0 0 0 1px var(--fg-faint);
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible,
+.field select:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--red);
+  background: color-mix(in oklab, var(--cream) 7%, transparent);
+}
+
+.field.has-error input,
+.field.has-error textarea,
+.field.has-error select {
+  box-shadow: inset 0 0 0 1.5px var(--red);
+}
+
+.field__error {
+  min-height: 1.2em;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.06em;
+  color: var(--red);
+}
+
+.form__status {
+  min-height: 1.5em;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.06em;
+  color: var(--fg-mute);
+}
+
+.form__status[data-state='error'] {
+  color: var(--red);
+}
+
+.form__status[data-state='ok'] {
+  color: var(--cream);
+}
+
+/* =========================================================================
+   Two-column editorial block
+   ========================================================================= */
+
+.editorial {
+  padding-block: var(--section-y);
+}
+
+.editorial__grid {
+  row-gap: var(--sp-6);
+}
+
+.editorial__head {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--sp-4);
+  align-content: start;
+}
+
+.editorial__title {
+  margin: 0;
+  font-size: var(--step-4);
+}
+
+.editorial__body {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--sp-4);
+}
+
+@media (min-width: 62rem) {
+  .editorial__head {
+    grid-column: 1 / 5;
+    position: sticky;
+    top: calc(var(--nav-h) + var(--sp-6));
+  }
+
+  .editorial__body {
+    grid-column: 6 / 13;
+  }
+}
+
+/* =========================================================================
+   Timeline
+   ========================================================================= */
+
+.timeline {
+  display: grid;
+  margin: 0;
+}
+
+.timeline > div {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.35rem;
+  padding-block: var(--sp-5);
+  border-top: var(--hair) solid var(--rule);
+}
+
+@media (min-width: 48rem) {
+  .timeline > div {
+    grid-template-columns: 8rem 1fr;
+    gap: var(--sp-5);
+  }
+}
+
+.timeline dt {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 112;
+  font-size: var(--step-2);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--red);
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline dd {
+  margin: 0;
+  color: var(--fg-mute);
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+
+.timeline dd strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--fg);
+  font-weight: 500;
+}
+
+/* =========================================================================
+   Wheel spec cards
+   ========================================================================= */
+
+.wheels__grid {
+  display: grid;
+  gap: var(--sp-6) var(--col-gap);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+
+.wheel {
+  display: grid;
+  gap: var(--sp-4);
+  align-content: start;
+  padding: var(--sp-5);
+  /* Elevation comes from shadow, so the surface reads as lifted rather than
+     outlined. */
+  background: var(--ink-raised);
+  box-shadow: var(--lift-1);
+  border-radius: 4px;
+  transition: box-shadow var(--dur-panel) var(--ease-out), transform var(--dur-panel) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wheel:hover {
+    box-shadow: var(--lift-2);
+  }
+}
+
+/* Drawn rather than photographed: a barrel gradient for the dish, a hard
+   inset ring for the lip, ten conic spokes and a red centre cap. */
+.wheel__disc {
+  position: relative;
+  width: min(100%, 15rem);
+  margin-inline: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 26%, #363636 0%, #1c1c1c 40%, #0b0b0b 72%, #060606 100%);
+  box-shadow:
+    inset 0 0 0 1px oklch(1 0 0 / 0.14),
+    inset 0 0 0 9px #0c0c0c,
+    inset 0 0 0 10px oklch(1 0 0 / 0.07),
+    inset 0 10px 34px rgb(0 0 0 / 0.85);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.wheel__disc::before {
+  content: '';
+  position: absolute;
+  inset: 13%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 9deg,
+    color-mix(in oklab, var(--cream) 13%, transparent) 0deg 8deg,
+    transparent 8deg 36deg
+  );
+  mask: radial-gradient(circle, transparent 0 19%, #000 23% 95%, transparent 100%);
+  -webkit-mask: radial-gradient(circle, transparent 0 19%, #000 23% 95%, transparent 100%);
+  transition: transform 1.4s var(--ease-out);
+}
+
+.wheel__disc::after {
+  content: '';
+  position: absolute;
+  inset: 44%;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow:
+    0 0 0 3px #090909,
+    0 0 0 4px oklch(1 0 0 / 0.12);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wheel:hover .wheel__disc::before {
+    transform: rotate(36deg);
+  }
+}
+
+.wheel__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--step-2);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.wheel__sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.wheel__sizes li {
+  padding: 0.25rem 0.5rem;
+  background: color-mix(in oklab, var(--cream) 8%, transparent);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.06em;
+  color: var(--fg-mute);
+}
+
+/* =========================================================================
+   Stock list
+   ========================================================================= */
+
+.stock__list {
+  display: grid;
+}
+
+.stock__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-3);
+  padding-block: var(--sp-5);
+  border-top: var(--hair) solid var(--rule);
+  align-items: center;
+}
+
+.stock__row:last-child {
+  border-bottom: var(--hair) solid var(--rule);
+}
+
+@media (min-width: 56rem) {
+  .stock__row {
+    grid-template-columns: 4rem 1.6fr 1fr 1fr auto;
+    gap: var(--sp-5);
+  }
+}
+
+.stock__index {
+  color: var(--red);
+}
+
+.stock__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--step-2);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  transition: color var(--dur-hover) var(--ease-swift);
+}
+
+.stock__detail {
+  color: var(--fg-mute);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.06em;
+}
+
+.stock__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+}
+
+.stock__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.stock__status[data-state='available'] {
+  color: var(--cream);
+}
+
+.stock__status[data-state='available'] .stock__dot {
+  background: #4ade80;
+}
+
+.stock__status[data-state='sold'] .stock__dot {
+  background: var(--red);
+}
+
+.stock__status[data-state='build'] .stock__dot {
+  background: #fbbf24;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stock__row:hover .stock__name {
+    color: var(--red);
+  }
+}
+
+/* =========================================================================
+   Contact layout
+   ========================================================================= */
+
+.contact__grid {
+  row-gap: var(--sp-8);
+}
+
+.contact__form {
+  grid-column: 1 / -1;
+}
+
+.contact__aside {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--sp-6);
+  align-content: start;
+}
+
+@media (min-width: 62rem) {
+  .contact__form {
+    grid-column: 1 / 8;
+  }
+
+  .contact__aside {
+    grid-column: 9 / 13;
+  }
+}
+
+.contact__block {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.contact__block address {
+  font-style: normal;
+  line-height: 1.7;
+  color: var(--fg-mute);
+}
+
+.contact__block a {
+  color: var(--fg);
+  border-bottom: 1px solid var(--fg-ghost);
+  transition: color var(--dur-hover) var(--ease-swift), border-color var(--dur-hover) var(--ease-swift);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contact__block a:hover {
+    color: var(--red);
+    border-color: var(--red);
+  }
+}
